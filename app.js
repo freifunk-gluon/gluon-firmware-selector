@@ -211,8 +211,8 @@ var firmwarewizard = function() {
   function parseWizardObject(wizard) {
     if (wizard === undefined || wizard === null) wizard = {};
     wizard.q                 = wizard.q || '';
-    wizard.showFirmwareTable = (wizard.showFirmwareTable == 'true');
-    // history states contain a boolean, URL parameters a string
+    // history states contain booleans, URL parameters strings
+    wizard.showFirmwareTable = (wizard.showFirmwareTable === true || wizard.showFirmwareTable == 'true');
     wizard.onlyFeatured      = (wizard.onlyFeatured === true || wizard.onlyFeatured == 'true');
     return wizard;
   }
@@ -283,6 +283,11 @@ var firmwarewizard = function() {
     var parsedURL = parseURLasJSON();
     wizard = parseWizardObject(parsedURL);
     $('.modelSearch').value = wizard.q;
+
+    // store the initial state, so navigating back to it restores it
+    if (window.history && history.replaceState) {
+      history.replaceState(wizard, '');
+    }
 
     $('.modelSearch').addEventListener('keyup', function(e) {
       firmwarewizard.updateSearchQuery($('.modelSearch').value);
