@@ -267,6 +267,7 @@ var devices_recommended = {
     "WAX202": "netgear-wax202",
     "WAX206": "netgear-wax206",
     "WAX220": "netgear-wax220",
+    "WAX610": "netgear-wax610",
     "WNR2200": {
       "netgear-wnr2200-16m": "16M",
       "netgear-wnr2200-8m": "8M",
@@ -847,6 +848,7 @@ var devices_info = {
     "WAX202": "https://openwrt.org/toh/netgear/wax202#oem_easy_installation",
     "WAX206": "https://openwrt.org/toh/netgear/wax206#oem_easy_installation",
     "WAX220": "https://openwrt.org/toh/netgear/wax220#oem_easy_installation",
+    "WAX610": "https://github.com/openwrt/openwrt/commit/a0c1c9df9746c559bcc855b5dc01c492658d8e73",
   },
   "Mercusys": {
     "MR90X": "https://openwrt.org/toh/mercusys/mr90x_v1#installation_stock_bootloader",
