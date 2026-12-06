@@ -154,6 +154,7 @@ var devices_recommended = {
 
   "FriendlyElec": {
     "NanoPi R2S": "friendlyelec-nanopi-r2s",
+    "NanoPi R2S Plus": "friendlyelec-nanopi-r2s-plus",
     "NanoPi R3S": "friendlyelec-nanopi-r3s",
     "NanoPi R4S": "friendlyelec-nanopi-r4s",
   },
@@ -812,6 +813,9 @@ var devices_info = {
   "Extreme Networks": {
     "WS-AP3805i": "https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=f8c87aa2d27ab405f284dd4357377ab5c893a345",
     "WS-AP3825i": "https://forum.darmstadt.freifunk.net/t/flashing-of-the-extreme-networks-ws-ap3825i/923",
+  },
+  "FriendlyElec": {
+    "NanoPi R2S Plus": "https://github.com/openwrt/openwrt/commit/e54f0353c20bd387da52daa6b604287c2c2b4b14",
   },
   "Genexis": {
     "Pulse EX400": "https://github.com/freifunk-darmstadt/projects/wiki/90-%E2%80%90-Hardware-%E2%80%90-Genexis-EX400",
