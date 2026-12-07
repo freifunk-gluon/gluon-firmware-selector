@@ -167,6 +167,12 @@ var firmwarewizard = function() {
     }
   }
 
+  // image names (as in devices.js) of devices the community recommends
+  var featured_devices = [];
+  if (Array.isArray(config.featured_devices)) {
+    featured_devices = config.featured_devices;
+  }
+
   function buildVendorModelsReverse() {
     var vendormodels_reverse = {};
 
@@ -205,29 +211,55 @@ var firmwarewizard = function() {
   function parseWizardObject(wizard) {
     if (wizard === undefined || wizard === null) wizard = {};
     wizard.q                 = wizard.q || '';
-    wizard.showFirmwareTable = (wizard.showFirmwareTable == 'true');
+    // history states contain booleans, URL parameters strings
+    wizard.showFirmwareTable = (wizard.showFirmwareTable === true || wizard.showFirmwareTable == 'true');
+    wizard.onlyFeatured      = (wizard.onlyFeatured === true || wizard.onlyFeatured == 'true');
     return wizard;
   }
 
   function setFilteredImages() {
+    var onlyFeatured = wizard.onlyFeatured && featured_devices.length > 0;
     images = {};
     for (var vendor in availableImages) {
       images[vendor] = {};
       for (var model in availableImages[vendor]) {
         for (var device in availableImages[vendor][model]) {
-          if (enabled_device_categories.indexOf(availableImages[vendor][model][device].category) > -1) {
-            addArray(images[vendor], model, availableImages[vendor][model][device]);
+          var image = availableImages[vendor][model][device];
+          if (enabled_device_categories.indexOf(image.category) > -1 &&
+              (!onlyFeatured || image.featured)) {
+            addArray(images[vendor], model, image);
           }
         }
       }
     }
   }
 
+  // check whether a model (or one of its revisions) is a featured device
+  function isFeatured(vendor, model, revision) {
+    var models = availableImages[vendor];
+    if (models === undefined || models[model] === undefined) {
+      return false;
+    }
+    return models[model].some(function(e) {
+      return e.featured && (revision === undefined || e.revision == revision);
+    });
+  }
+
+  function createFeaturedBadge() {
+    var badge = document.createElement('span');
+    badge.className = 'featured-badge';
+    badge.innerText = 'Empfehlung';
+    return badge;
+  }
+
   window.onpopstate = function(event) {
     if (event.state === null) return;
     wizard = parseWizardObject(event.state);
     $('.modelSearch').value = wizard.q;
+    $('#featuredselect').checked = wizard.onlyFeatured;
+    setFilteredImages();
     updateHTML(wizard);
+    updateFirmwareTable();
   };
 
   window.onload = function() {
@@ -251,6 +283,11 @@ var firmwarewizard = function() {
     var parsedURL = parseURLasJSON();
     wizard = parseWizardObject(parsedURL);
     $('.modelSearch').value = wizard.q;
+
+    // store the initial state, so navigating back to it restores it
+    if (window.history && history.replaceState) {
+      history.replaceState(wizard, '');
+    }
 
     $('.modelSearch').addEventListener('keyup', function(e) {
       firmwarewizard.updateSearchQuery($('.modelSearch').value);
@@ -294,7 +331,25 @@ var firmwarewizard = function() {
       updateFirmwareTable();
     });
 
+    $('#featuredselect').addEventListener('change', function(e) {
+      wizard.onlyFeatured = this.checked;
+      createHistoryState(wizard);
+      setFilteredImages();
+      updateHTML(wizard);
+      updateFirmwareTable();
+    });
+
     vendormodels_reverse = buildVendorModelsReverse();
+
+    if (featured_devices.length > 0) {
+      featured_devices.forEach(function(match) {
+        if (!(match in vendormodels_reverse)) {
+          console.log("featured_devices: unknown device", match);
+        }
+      });
+      $('#featuredselect').checked = wizard.onlyFeatured;
+      show_block('.featuredFilter');
+    }
 
     loadDirectories(function() {
       // initialize pictures for router models
@@ -512,7 +567,8 @@ var firmwarewizard = function() {
       'location': location,
       'size': size,
       'preview': preview,
-      'category': device.category
+      'category': device.category,
+      'featured': featured_devices.indexOf(match) != -1
     });
   }
 
@@ -693,6 +749,10 @@ var firmwarewizard = function() {
     wrapper.setAttribute('data-vendor', vendor);
     wrapper.setAttribute('data-model', model);
     wrapper.addEventListener('click', previewClickEventHandler);
+    if (isFeatured(vendor, model)) {
+      setClass(wrapper, 'featured', true);
+      wrapper.appendChild(createFeaturedBadge());
+    }
     wrapper.appendChild(image);
     wrapper.appendChild(caption);
     return wrapper;
@@ -814,7 +874,7 @@ var firmwarewizard = function() {
       for (var i in models) {
         select.appendChild(createOption(
           prefix + atomic(models[i]),
-          models[i],
+          (isFeatured(currentVendor, models[i]) ? '★ ' : '') + models[i],
           prefix + atomic(currentModel)));
       }
     }
@@ -842,7 +902,7 @@ var firmwarewizard = function() {
       for (var i in revisions) {
         select.appendChild(createOption(
           prefix + atomic(revisions[i]),
-          revisions[i],
+          (isFeatured(currentVendor, currentModel, revisions[i]) ? '★ ' : '') + revisions[i],
           prefix + atomic(currentRevision))
         );
       }
@@ -1155,6 +1215,9 @@ var firmwarewizard = function() {
 
         var tdModel = document.createElement('td');
         tdModel.innerText = model;
+        if (isFeatured(vendor, model)) {
+          tdModel.appendChild(createFeaturedBadge());
+        }
         tr.appendChild(tdModel);
 
         tr.appendChild(createRevTd(bootloaderRevBranchDict));
