@@ -409,6 +409,7 @@ var devices_recommended = {
     "Deco M5": "tp-link-deco-m5",
     "EAP225-Outdoor": "tp-link-eap225-outdoor",
     "EAP615-Wall": "tp-link-eap615-wall",
+    "Festa F52-Outdoor": "tp-link-f52-outdoor",
     "Festa FR365": "tp-link-fr365",
     "RE200": "tp-link-re200",
     "RE305": "tp-link-re305",
@@ -897,6 +898,9 @@ var devices_info = {
     "EAP225-Outdoor": {
       "v1": "https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=4f86edf477edbc0f20b5a49a69f658fa82158284",
       "v3": "https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=7e4de89e631aaf56be5375662b7d5ed0f27e26f6",
+    },
+    "Festa F52-Outdoor": {
+      "v1": "https://git.openwrt.org/?p=openwrt/openwrt.git;a=commit;h=b5bc4becb424b4d89f48e372675811821aa155bd",
     },
     "Festa FR365": {
       "v1": "https://openwrt.org/toh/tp-link/fr365_v1#installation",
