@@ -476,11 +476,14 @@ var firmwarewizard = function() {
     preview = preview.replace('d-link-dir-825-rev', 'd-link-dir-825-rev-b1');
     preview = preview.replace('gl-inet-6408a', 'gl-inet-6408a-v1');
     preview = preview.replace('gl-inet-6416a', 'gl-inet-6416a-v1');
+    preview = preview.replace('linksys-whw03--velop', 'linksys-whw03-v2-velop');
     preview = preview.replace('netgear-wndrmac', 'netgear-wndrmacv2');
     preview = preview.replace('openmesh-mr600', 'openmesh-mr600-v1');
     preview = preview.replace('openmesh-mr900', 'openmesh-mr900-v1');
     if (preview.indexOf('tp-link') != -1) preview += '-' + revision;
     preview = preview.replace('tp-link-archer-c5-v1', 'tp-link-archer-c7-v2'); // Archer C5 v1 and Archer C7 v2 are identical
+    preview = preview.replace('tp-link-archer-c50-v6-ca-eu-ru-v6 CA/EU/RU', 'tp-link-archer-c50-v6-ca-eu-ru');
+    preview = preview.replace('tp-link-archer-c6--eu-ru-jp-v2', 'tp-link-archer-c6-v2');
     preview = preview.replace('tp-link-tl-wa801n-nd-v3', 'tp-link-tl-wa801n-nd-v2'); // no preview picture for v3 yet
     preview = preview.replace('tp-link-tl-wr940n-v3', 'tp-link-tl-wr940n-v2'); // no preview picture for v3 yet
     preview = preview.replace('ubiquiti-unifi-ap', 'ubiquiti-unifi');
@@ -496,6 +499,7 @@ var firmwarewizard = function() {
     preview = preview.replace('x86-generic.img.vdi', 'x86-virtualbox.vdi');
     preview = preview.replace('x86-generic.img.vmdk', 'x86-vmware.vmdk');
     preview = preview.replace('x86-legacy', 'x86-legacy.img');
+    preview = preview.replace('xiaomi-mi-router-ax3000t-openwrt--layout', 'xiaomi-mi-router-ax3000t-openwrt-u-boot-layout');
 
     // collect branch versions
     app.currentVersions[branch] = version;
