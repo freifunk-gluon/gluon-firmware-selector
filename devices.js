@@ -205,7 +205,6 @@ var devices_recommended = {
   },
 
   "Linksys": {
-    "E4200": {"linksys-e4200-v2-viper": "v2"},
     "E8450": {"linksys-e8450": "", "linksys-e8450-ubi": ""},
     "MR8300": "linksys-mr8300-dallas",
     "MX4200": {"linksys-mx4200v1": "v1"},
@@ -214,7 +213,6 @@ var devices_recommended = {
     "VLP01": "linksys-vlp01",
     "WHW01": "linksys-whw01",
     "WHW03": {"linksys-whw03-velop": "v1", "linksys-whw03-v2-velop": "v2"},
-    "WRT1200AC": "linksys-wrt1200ac",
   },
 
   "Meraki": {
