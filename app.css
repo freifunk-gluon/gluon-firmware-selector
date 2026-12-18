@@ -356,3 +356,43 @@ h1, h2, h3, h4, h5, h6 {
   display: block;
   margin: auto 0.5em;
 }
+
+#wizard #model-pane .featuredCheckbox {
+  width: auto;
+  display: inline;
+}
+
+.featured-badge {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border-radius: 1em;
+  background-color: var(--accent-color);
+  color: white;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.table .featured-badge {
+  margin-left: 0.5em;
+}
+
+#wizard .imagePreview .preview {
+  position: relative;
+}
+
+/* featured devices come first in the preview grid */
+#wizard .imagePreview .preview.featured {
+  order: -1;
+}
+
+#wizard .imagePreview .preview.featured,
+#wizard .imagePreview .preview.featured:hover {
+  border: 1px solid var(--accent-color);
+}
+
+#wizard .imagePreview .preview .featured-badge {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+  margin: 0;
+}
