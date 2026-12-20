@@ -26,6 +26,11 @@ var config = {
   recommended_toggle: false,
   // Optional link to an info page about no longer recommended devices
   recommended_info_link: null,
+  // Devices the community especially recommends (optional). Entries are the
+  // image names used in devices.js (e.g. 'avm-fritz-box-4040' or
+  // 'tp-link-archer-c6-v3' for a single revision). These devices are marked
+  // and listed first, and a checkbox to show only them is displayed.
+  // featured_devices: ['avm-fritz-box-4040', 'tp-link-archer-c6-v3'],
   // community prefix of the firmware images
   community_prefix: 'gluon-ffda-',
   // firmware version regex
